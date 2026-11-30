@@ -2,6 +2,9 @@ import type { CSSProperties } from 'react';
 
 /** Patrones deliberados, no aleatorios. Se conservan para la futura animación por carácter. */
 const patterns: Record<string, readonly number[]> = {
+  'Diseñá.': [1.48, .70, 1.07, .82, 1.23, .94, .58],
+  'Creá.': [1.17, .76, 1.42, .93, .65],
+  'Construí.': [1.34, .72, 1.03, .82, 1.40, .86, 1.06, .78, .58],
   Proyectos: [1.48, .83, 1.08, .76, 1.22, .89, 1.09, .79, .96],
   Bibliotecas: [1.43, .83, 1.17, .87, 1.33, .83, 1, 1.17, .77, .97, .9],
   'Cómo se usa': [1.4, .84, 1.15, .86, 1, .8, 1.2, 1, 1.26, .79, 1.05],
