@@ -12,9 +12,9 @@ import { useAsync } from '@/lib/useAsync';
 
 const NAV = [
   {
-    href: '/',
+    href: '/proyectos',
     label: 'Proyectos',
-    match: (p: string) => p === '/' || p.startsWith('/proyectos') || p.startsWith('/muebles') || p.startsWith('/ambientes'),
+    match: (p: string) => p.startsWith('/proyectos') || p.startsWith('/muebles') || p.startsWith('/ambientes'),
   },
   { href: '/bibliotecas', label: 'Bibliotecas', match: (p: string) => p.startsWith('/bibliotecas') },
 ];
@@ -72,7 +72,7 @@ function Shell({ children }: { children: ReactNode }) {
       {/* Barra principal: baja (3rem) para dejarle el alto al espacio de trabajo. Los editores restan 3rem. */}
       <header className="no-print sticky top-0 z-30 border-b border-border bg-bg/90 backdrop-blur-md">
         <div className="mx-auto flex h-12 max-w-[1600px] items-center gap-3 px-3 sm:gap-5 sm:px-4">
-          <Link href="/" aria-label="Mubleando" className="flex items-center gap-2 rounded-control pr-1">
+          <Link href="/" aria-label="Mubleando · Inicio" aria-current={path === '/' ? 'page' : undefined} className="flex items-center gap-2 rounded-control pr-1">
             <svg width="26" height="26" viewBox="0 0 100 90" aria-hidden className="shrink-0">
               <path d="M13 78V13H27L50 44 73 13H87V78H73V36L50 66 27 36V78H23V65H13Z" fill="currentColor" />
               <path d="M50 44L73 13H87L50 66Z" fill="var(--brand-brass)" />
