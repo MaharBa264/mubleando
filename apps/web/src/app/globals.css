@@ -239,3 +239,32 @@ dialog::backdrop {
 @media print {
   .home-hero { background-image: none; }
 }
+
+/* Relato de construcción: scroll nativo, sin interceptar rueda ni gestos. */
+.cabinet-narrative { margin-top: 4rem; --narrative-progress: 0; --narrative-detail: 0; --narrative-spread: 0; }
+.narrative-layout { display: grid; gap: 2rem; margin-top: 1.5rem; }
+.narrative-figure { background: var(--bg); padding: 1rem; border: 1px solid var(--border); background-image: linear-gradient(to right,color-mix(in srgb,var(--text) 4%,transparent) 1px,transparent 1px),linear-gradient(to bottom,color-mix(in srgb,var(--text) 4%,transparent) 1px,transparent 1px); background-size: 24px 24px; }
+.narrative-figure svg { max-height: 57vh; }
+.narrative-measures { opacity: var(--narrative-detail); }
+.narrative-progress { height: 2px; background: var(--border); }
+.narrative-progress span { display:block; height:100%; background:var(--accent); transform: scaleX(var(--narrative-progress)); transform-origin:left; }
+.narrative-chapter { padding: 2rem 0; border-bottom: 1px solid var(--border); }
+@media (min-width: 900px) and (min-height: 600px) {
+  .narrative-layout { grid-template-columns: minmax(0,1.3fr) minmax(0,1fr); align-items:start; gap:3rem; }
+  .narrative-figure { position:sticky; top:5rem; }
+  .narrative-chapter { min-height: 54vh; display:flex; flex-direction:column; align-items:flex-start; justify-content:center; }
+}
+@media (max-width:899px) {
+  .narrative-figure { position:sticky; top:3.5rem; z-index:1; padding:.5rem; }
+  .narrative-figure svg { max-height: 34vh; }
+  .narrative-chapter { min-height: 30vh; }
+}
+@media (prefers-reduced-motion: reduce), print {
+  .narrative-figure { position:static; }
+  .narrative-chapter { min-height:0; }
+  .narrative-measures { opacity:1; }
+  .narrative-progress { display:none; }
+}
+@media (max-height: 420px) {
+  .narrative-figure { position:static; }
+}
