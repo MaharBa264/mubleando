@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { CabinetNarrative } from '@/components/home/CabinetNarrative';
 import { HelpIntro } from '@/components/HelpIntro';
 import { ExpressiveText } from '@/components/ui/ExpressiveText';
 
@@ -78,6 +79,7 @@ export default function HomePage() {
           ))}
         </div>
       </section>
+      <CabinetNarrative />
       <div className="mt-8"><HelpIntro /></div>
     </div>
   );
