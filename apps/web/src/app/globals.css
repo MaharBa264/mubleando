@@ -215,3 +215,27 @@ dialog::backdrop {
   .constructive-heading { background-image: none; }
   .constructive-letter { font-size: 1em; font-weight: 650; letter-spacing: normal; }
 }
+
+/* Portada editorial estática; futura escena 3D será una mejora progresiva. */
+.home-hero {
+  background-image: linear-gradient(to right, color-mix(in srgb, var(--text) 4%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--text) 4%, transparent) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: none;
+}
+.home-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 7vw, 5rem);
+  line-height: 1.1;
+  letter-spacing: -.06em;
+}
+.home-title .constructive-text { line-height: 1.08; }
+.home-title .constructive-letter { letter-spacing: -.075em; }
+.home-title-accent { color: var(--accent); }
+.home-study { padding: clamp(.5rem, 2vw, 1.5rem); }
+@media (max-width: 380px) {
+  .home-title { font-size: 1.85rem; }
+}
+@media print {
+  .home-hero { background-image: none; }
+}
