@@ -183,3 +183,14 @@ La rama sigue separada de main. No se verificó el estado de Cloudflare; un desp
 - scripts/make-icons.mjs: generador sin dependencias externas, raster indexado con muestreo 2×2. Desde raíz: node scripts/make-icons.mjs. Los PNG comprometidos se generaron con el mismo muestreo y paleta, pero compresión zlib sin comprimir; el script Node usa compresión normal, por lo que no se exige igualdad binaria. Se verificaron los SHA de los tres archivos en GitHub, no se ejecutó el script localmente.
 - sw.js: caché mw-v3 para invalidar imágenes antiguas, sin cambiar estrategias de navegación o datos. La renovación de caché puede requerir reabrir la PWA en el dispositivo; comprobar offline e iconos de instalación en navegador real.
 - Pendiente: npm test, npm run typecheck, npm run build, revisión visual de cabeceras, contraste y selección en 3D. No se comprobó Cloudflare ni se hizo merge. Preparar PR borrador para revisar cambios y observar CI si existe. No confundir PR/preview con producción.
+
+
+## 17. Primera preview funcional — 30/11/2026
+
+URL confirmada por el propietario: https://design-taller-constructivo-mubleando.maharba264.workers.dev
+
+Evidencia: build #3da35f81 del commit c798ecb completó Next.js, TypeScript, generación de páginas y OpenNext; falló únicamente por falta de previews en Wrangler. Commit 6dae93e añadió "previews": {}. Captura posterior confirma que la preview sirve la nueva identidad, y tras corregir la URL base de Supabase se observa ingreso exitoso y pantalla Proyectos con estado Nube, 3 proyectos y 19 muebles (sin registrar nombres ni contenido de los proyectos). No equivale a una prueba de regresión completa.
+
+Configuración operativa: build npm run cf:build -w @mw/web; preview cd apps/web && npx wrangler preview; raíz /. En previews existentes ajustar configuración individual además de Previews Base. NEXT_PUBLIC_SUPABASE_URL sin /rest/v1/. La preview está conectada a datos reales según la captura, por lo que las pruebas de escritura deben usar datos ficticios en entorno aislado o esperar autorización; no borrar proyectos reales.
+
+Observación visual inicial: paleta y título irregular visibles, logo B12 en cabecera. El propietario confirma funcionamiento («Bien!»), no aprobación definitiva de cada detalle. Propuestas para siguiente iteración: integrar retícula sin sensación de rectángulo añadido, marca tipográfica expresiva, actualizar logo de ingreso y composición editorial, trasladar ayuda inicial a futura portada sin perder acceso ni estado de ayuda. Mantener como propuestas hasta revisión. Falta revisar móvil, tema oscuro, editores, PWA y pruebas npm test. No fusionar main todavía.
