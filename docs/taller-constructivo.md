@@ -194,3 +194,11 @@ Evidencia: build #3da35f81 del commit c798ecb completó Next.js, TypeScript, gen
 Configuración operativa: build npm run cf:build -w @mw/web; preview cd apps/web && npx wrangler preview; raíz /. En previews existentes ajustar configuración individual además de Previews Base. NEXT_PUBLIC_SUPABASE_URL sin /rest/v1/. La preview está conectada a datos reales según la captura, por lo que las pruebas de escritura deben usar datos ficticios en entorno aislado o esperar autorización; no borrar proyectos reales.
 
 Observación visual inicial: paleta y título irregular visibles, logo B12 en cabecera. El propietario confirma funcionamiento («Bien!»), no aprobación definitiva de cada detalle. Propuestas para siguiente iteración: integrar retícula sin sensación de rectángulo añadido, marca tipográfica expresiva, actualizar logo de ingreso y composición editorial, trasladar ayuda inicial a futura portada sin perder acceso ni estado de ayuda. Mantener como propuestas hasta revisión. Falta revisar móvil, tema oscuro, editores, PWA y pruebas npm test. No fusionar main todavía.
+
+## 18. Portada estática — primera implementación
+
+- / pasa a Inicio editorial; /proyectos recibe la pantalla original, conservando datos, creación, búsqueda, orden, eliminación, accesos y guía de herramientas. HelpIntro se traslada a Inicio con la misma clave de persistencia.
+- Logo B12 enlaza a Inicio, Proyectos a /proyectos; retornos desde páginas dinámicas revisadas apuntan al listado. AuthGate no se modifica: Inicio sigue protegido en modo nube, como antes; no se abre acceso público sin decisión posterior.
+- Portada: Diseñá. Creá. Construí. con ExpressiveText y patrones específicos, acento latón, retícula 32 px al 4%, estudio axonométrico SVG esquemático sin escala, enlaces inmediatos a Proyectos, Bibliotecas y Ayuda. Ambientes desde su proyecto. No WebGL, animación ni nueva dependencia en esta fase.
+- SW mw-v4 precachea Inicio y Proyectos, conservando estrategia existente. Validar offline en navegador.
+- Pendiente: revisión de todos los enlaces internos (se inspeccionaron rutas principales), compilación del nuevo commit, móvil, tema oscuro, autenticación, PWA y pruebas de regresión. No ejecutar escrituras de prueba sobre Supabase real. No merge a main ni despliegue manual.
