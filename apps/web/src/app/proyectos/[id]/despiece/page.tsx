@@ -42,7 +42,7 @@ export default function ProjectCutListPage() {
   if (!project)
     return (
       <Page title="Despiece del proyecto">
-        <EmptyState title="Este proyecto no existe" action={<ButtonLink href="/">Ir a proyectos</ButtonLink>} />
+        <EmptyState title="Este proyecto no existe" action={<ButtonLink href="/proyectos">Ir a proyectos</ButtonLink>} />
       </Page>
     );
 
