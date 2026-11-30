@@ -34,7 +34,7 @@ export default function CabinetPage() {
   if (!cabinet)
     return (
       <Page title="Mueble no encontrado">
-        <EmptyState title="Este mueble no existe" action={<ButtonLink href="/">Ir a proyectos</ButtonLink>}>
+        <EmptyState title="Este mueble no existe" action={<ButtonLink href="/proyectos">Ir a proyectos</ButtonLink>}>
           Puede que se haya borrado o que el enlace esté mal.
         </EmptyState>
       </Page>
