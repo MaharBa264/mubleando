@@ -37,7 +37,7 @@ export default function ProjectPage() {
   const [renaming, setRenaming] = useState(false);
 
   const back = (
-    <Link href="/" className="text-muted hover:text-text">
+    <Link href="/proyectos" className="text-muted hover:text-text">
       ← Proyectos
     </Link>
   );
@@ -58,7 +58,7 @@ export default function ProjectPage() {
   if (!project)
     return (
       <Page title="Proyecto no encontrado" back={back}>
-        <EmptyState title="Este proyecto no existe" action={<ButtonLink href="/">Volver a proyectos</ButtonLink>}>
+        <EmptyState title="Este proyecto no existe" action={<ButtonLink href="/proyectos">Volver a proyectos</ButtonLink>}>
           Puede que se haya borrado o que el enlace esté mal.
         </EmptyState>
       </Page>
