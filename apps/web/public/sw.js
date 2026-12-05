@@ -1,9 +1,9 @@
 // Service worker mínimo: la app abre sin conexión.
 // Navegación: red primero y caché si no hay red. Estáticos de Next (con hash): caché primero.
-const CACHE = 'mw-v2';
+const CACHE = 'mw-v4';
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(['/'])).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(['/', '/proyectos'])).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (e) => {
@@ -41,7 +41,7 @@ self.addEventListener('fetch', (e) => {
           caches.open(CACHE).then((c) => c.put(req, copy));
           return res;
         })
-        .catch(() => caches.match(req).then((hit) => hit || caches.match('/'))),
+        .catch(() => caches.match(req).then((hit) => hit || caches.match(url.pathname === '/proyectos' ? '/proyectos' : '/'))),
     );
   }
 });

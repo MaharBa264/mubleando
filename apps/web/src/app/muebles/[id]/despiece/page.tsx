@@ -37,7 +37,7 @@ export default function CabinetCutListPage() {
   if (!cabinet)
     return (
       <Page title="Despiece">
-        <EmptyState title="Este mueble no existe" action={<ButtonLink href="/">Ir a proyectos</ButtonLink>} />
+        <EmptyState title="Este mueble no existe" action={<ButtonLink href="/proyectos">Ir a proyectos</ButtonLink>} />
       </Page>
     );
 

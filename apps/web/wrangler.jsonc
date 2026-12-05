@@ -12,5 +12,7 @@
     "directory": ".open-next/assets",
     "binding": "ASSETS"
   },
-  "observability": { "enabled": true }
+  "observability": { "enabled": true },
+  // Habilita previews de ramas mediante wrangler preview, sin desplegar producción.
+  "previews": {}
 }
